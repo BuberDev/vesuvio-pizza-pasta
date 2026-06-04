@@ -1,26 +1,113 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+@theme {
+  --font-cormorant: var(--font-cormorant);
+  --font-lato: var(--font-lato);
+
+  /* Deep Italian green backgrounds */
+  --color-bg-dark: #061A12;
+  --color-bg-mid: #0B2A1D;
+  --color-bg-light: #F9F6F3;
+  --color-bg-warm: #FFFFFF;
+  --color-bg-card: #FAFAF9;
+
+  /* Vesuvio red — volcanic accent */
+  --color-primary: #B02020;
+  --color-primary-dark: #861818;
+  --color-primary-hover: #CC2828;
+
+  /* Gold accents */
+  --color-gold: #C8973E;
+  --color-gold-light: #DFB46A;
+
+  /* Text */
+  --color-text-light: #F5EDE0;
+  --color-text-muted: rgba(245,237,224,0.65);
+  --color-text-dark: #1E1009;
+  --color-text-mid: #4A2D1E;
+
+  /* Borders */
+  --color-border-dark: rgba(200,151,62,0.15);
+  --color-border-light: #E3D7CE;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
+@layer utilities {
+  .animate-fade-up {
+    animation: fade-up 0.65s ease-out both;
+  }
+  .delay-75  { animation-delay: 75ms; }
+  .delay-150 { animation-delay: 150ms; }
+  .delay-225 { animation-delay: 225ms; }
+  .delay-300 { animation-delay: 300ms; }
+  .delay-400 { animation-delay: 400ms; }
+  .delay-500 { animation-delay: 500ms; }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+  .animate-fade-in {
+    animation: fade-in 0.65s ease-out both;
+  }
+
+  .card-lift {
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+  }
+  .card-lift:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 24px 60px rgba(0,0,0,0.18);
+  }
+
+  .vesuvio-grid {
+    background-image:
+      linear-gradient(rgba(167,214,124,0.06) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(167,214,124,0.06) 1px, transparent 1px);
+    background-size: 48px 48px;
+  }
+
+  .marquee-mask {
+    mask-image: linear-gradient(to right, transparent 0%, black 8%, black 92%, transparent 100%);
+  }
+
+  .animate-marquee {
+    animation: marquee 35s linear infinite;
+  }
+  .animate-marquee:hover {
+    animation-play-state: paused;
+  }
+
+  .gallery-img-wrap {
+    position: relative;
+    overflow: hidden;
+  }
+
+  .gallery-overlay {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: flex-end;
+    padding: 1.25rem;
+    background: linear-gradient(to top, rgba(6,26,18,0.90) 0%, rgba(6,26,18,0.50) 50%, transparent 100%);
+    opacity: 0;
+    transition: opacity 0.35s ease;
+  }
+
+  .gallery-img-wrap:hover .gallery-overlay {
+    opacity: 1;
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+@keyframes fade-up {
+  from { opacity: 0; transform: translateY(24px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fade-in {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+@keyframes marquee {
+  0%   { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+html {
+  scroll-behavior: smooth;
 }
