@@ -1,7 +1,6 @@
 import Image from "next/image";
 import {
   ArrowRight,
-  CakeSlice,
   Clock,
   ExternalLink,
   Flame,
@@ -9,10 +8,8 @@ import {
   MapPin,
   MessageCircle,
   Phone,
-  Pizza,
-  UtensilsCrossed,
-  Wine,
 } from "lucide-react";
+import { GalleryShowcase } from "./components/gallery-showcase";
 import { SectionHeading } from "./components/section-heading";
 import { SiteHeader } from "./components/site-header";
 import {
@@ -42,29 +39,21 @@ const galleryItems = [
     title: "Pizza przy piecu Moretti",
     subtitle: "Neapolitański charakter",
     imageSrc: "/images/vesuvio/pizza-przy-piecu.jpg",
-    icon: <Pizza className="h-10 w-10" />,
-    span: "md:row-span-2",
   },
   {
     title: "Wnętrze przy Rynku",
     subtitle: "Cegła, światło i włoski klimat",
     imageSrc: "/images/vesuvio/wnetrze.jpg",
-    icon: <Wine className="h-10 w-10" />,
-    span: "",
   },
   {
     title: "Makaron i pizza",
     subtitle: "Włoskie klasyki na miejscu",
     imageSrc: "/images/vesuvio/makaron-pizza.jpg",
-    icon: <UtensilsCrossed className="h-10 w-10" />,
-    span: "",
   },
   {
     title: "Ręczna praca",
     subtitle: "Ciasto, gnocchi i codzienne przygotowania",
     imageSrc: "/images/vesuvio/reczna-praca.jpg",
-    icon: <CakeSlice className="h-10 w-10" />,
-    span: "",
   },
 ];
 
@@ -145,7 +134,7 @@ function HeroSection() {
       className="relative min-h-[100svh] overflow-hidden bg-[#0D0906] pt-24 text-white lg:pt-28"
     >
       <video autoPlay loop muted playsInline poster="/images/vesuvio/vesuvio-cover.jpg" className="absolute inset-0 h-full w-full object-cover">
-        <source src="/hero_video.mp4" type="video/mp4" />
+        <source src="/hero_video.mov" type="video/mp4" />
       </video>
       <div className="absolute inset-0 bg-[linear-gradient(90deg,rgba(13,9,6,0.92)_0%,rgba(13,9,6,0.76)_42%,rgba(13,9,6,0.30)_100%)]" />
       <div className="absolute inset-x-0 bottom-0 h-40 bg-gradient-to-t from-[#0D0906] to-transparent" />
@@ -561,33 +550,7 @@ function GallerySection() {
           </div>
         </div>
 
-        <div className="mt-12 grid gap-4 md:grid-cols-2">
-          {galleryItems.map((item, index) => (
-            <figure
-              key={item.title}
-              className={`gallery-img-wrap rounded-[8px] border border-white/8 ${item.span}`}
-            >
-              <div className={`relative w-full ${index === 0 ? "h-full min-h-[440px]" : "aspect-[4/3]"}`}>
-                <Image
-                  src={item.imageSrc}
-                  alt={item.title}
-                  fill
-                  className="object-cover"
-                  sizes="(max-width: 768px) 100vw, 50vw"
-                />
-              </div>
-              <div className="gallery-overlay">
-                <div>
-                  <div className="text-[var(--color-gold)]" aria-hidden="true">{item.icon}</div>
-                  <figcaption className="mt-2 font-[family-name:var(--font-cormorant)] text-3xl font-semibold italic text-white">
-                    {item.title}
-                  </figcaption>
-                  <p className="text-sm font-semibold text-[var(--color-text-light)]/80">{item.subtitle}</p>
-                </div>
-              </div>
-            </figure>
-          ))}
-        </div>
+        <GalleryShowcase items={galleryItems} />
       </div>
     </section>
   );
